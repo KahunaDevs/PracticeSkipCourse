@@ -44,6 +44,11 @@ playing on the host's machine can use it.
 
 ## Installing
 
+### Steam Workshop
+Click subscribe on the workshop page https://steamcommunity.com/sharedfiles/filedetails/?id=3855965225
+
+### Local Install
+
 Download `PracticeSkipCourse-<version>.dll` from the latest entry on the
 [Releases page](https://github.com/KahunaDevs/PracticeSkipCourse/releases). That one file is all
 you need.
