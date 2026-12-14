@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>PracticeSkipCourse</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Game assemblies target .NET Framework; this warning is expected. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+
+    <!-- The folder containing PlateUp.exe. Override with -p:PlateUpGameDir="D:\...\PlateUp\PlateUp" -->
+    <PlateUpGameDir Condition="'$(PlateUpGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\PlateUp\PlateUp</PlateUpGameDir>
+    <!-- The game's DLLs. Override with -p:ManagedDir=... to build without a full install. -->
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(PlateUpGameDir)/PlateUp_Data/Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_GameDll Include="$(ManagedDir)/Kitchen*.dll;$(ManagedDir)/Unity*.dll;$(ManagedDir)/Sirenix*.dll" />
+    <Reference Include="@(_GameDll)" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedDir)')"
+           Text="PlateUp not found at '$(PlateUpGameDir)'. Pass -p:PlateUpGameDir=&quot;...&quot; (the folder containing PlateUp.exe)." />
+  </Target>
+
+  <!-- Install into the game's local Mods folder. -->
+  <Target Name="Deploy" AfterTargets="Build" Condition="Exists('$(PlateUpGameDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PlateUpGameDir)/Mods/$(AssemblyName)" />
+  </Target>
+</Project>
