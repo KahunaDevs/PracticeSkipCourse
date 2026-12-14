@@ -90,4 +90,4 @@ dotnet build -c Release -p:PlateUpGameDir="D:\SteamLibrary\steamapps\common\Plat
 
 ## AI disclosure
 
-This mod was made with the help of AI. The project was created using Claude Code, with the author directing the work. All code has been reviewed, approved and tested by the author. The thumbnail image was generated at the authors direction with Copilot using GPT Image 2.5 Flare.
+This mod was made with the help of AI. The project was created using Claude Code, with the author directing the work. All code has been reviewed, approved and tested by the author. The thumbnail image was generated at the authors direction with GitHub Copilot using GPT Image 2.5 Flare.
