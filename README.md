@@ -44,16 +44,19 @@ playing on the host's machine can use it.
 
 ## Installing
 
-You need one file, `PracticeSkipCourse.dll`, found in the `dist` folder.
+Download `PracticeSkipCourse-<version>.dll` from the latest entry on the
+[Releases page](https://github.com/KahunaDevs/PracticeSkipCourse/releases). That one file is all
+you need.
 
 1. In Steam, right-click **PlateUp!**, then choose **Manage > Browse local files**.
 2. Open the folder that contains `PlateUp.exe`.
 3. Open the `Mods` folder, creating it if it isn't there.
 4. Inside it, make a folder called `PracticeSkipCourse`.
-5. Copy `PracticeSkipCourse.dll` into that folder.
+5. Copy the downloaded `.dll` into that folder.
 6. Restart the game.
 
-To **update**, replace the old `.dll` with the new one and restart the game.
+To **update**, delete the old `.dll`, copy in the new one and restart the game. Keep only one
+version in the folder.
 To **remove** the mod, delete the `PracticeSkipCourse` folder.
 
 ## Something not working?
@@ -82,4 +85,4 @@ dotnet build -c Release -p:PlateUpGameDir="D:\SteamLibrary\steamapps\common\Plat
 
 ## AI disclosure
 
-This mod was made with the help of AI. The project was created using Claude Code, with the author directing the work. All code has been reviewed, approved and tested by the author.
+This mod was made with the help of AI. The project was created using Claude Code, with the author directing the work. All code has been reviewed, approved and tested by the author. The thumbnail image was generated at the authors direction with Copilot using GPT Image 2.5 Flare.

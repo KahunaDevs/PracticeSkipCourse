@@ -3,6 +3,9 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>9.0</LangVersion>
     <AssemblyName>PracticeSkipCourse</AssemblyName>
+    <!-- Raise this for each release. It becomes part of the DLL name. -->
+    <Version>1.0.0</Version>
+    <TargetName>$(AssemblyName)-$(Version)</TargetName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <!-- Game assemblies target .NET Framework; this warning is expected. -->
@@ -26,6 +29,11 @@
 
   <!-- Install into the game's local Mods folder. -->
   <Target Name="Deploy" AfterTargets="Build" Condition="Exists('$(PlateUpGameDir)')">
+    <!-- The game loads every DLL in the folder, so remove other versions first. -->
+    <ItemGroup>
+      <_InstalledDll Include="$(PlateUpGameDir)/Mods/$(AssemblyName)/$(AssemblyName)*.dll" />
+    </ItemGroup>
+    <Delete Files="@(_InstalledDll)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PlateUpGameDir)/Mods/$(AssemblyName)" />
   </Target>
 </Project>
